@@ -1,8 +1,8 @@
 # The tap's CI (README.md, Checks). Every step is a `just` recipe, with the tools from
 # mise.toml. Every pull request runs here, the cask updates the release jobs open with
 # TAP_TOKEN and Renovate's included. The tap is public, so it stays on GitHub-hosted runners,
-# never the Mac Studio's self-hosted one (fundrivenOS rules/ci/github-actions.md). `changes` sorts the changed files by kind (scripts/ci-changes.sh) and
-# only the checks they need run; a push to main, a manual run and the weekly run check
+# never the Mac Studio's self-hosted one (fundrivenOS rules/ci/github-actions.md). `changes`
+# sorts the changed files by kind (scripts/ci-changes.sh) and only the checks they need run; a push to main, a manual run and the weekly run check
 # everything. `required-checks` gives the one verdict, the check factory's gate reads.
 name: CI
 
