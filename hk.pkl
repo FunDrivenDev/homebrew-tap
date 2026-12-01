@@ -19,15 +19,11 @@ hooks {
             }
         }
     }
-    // The full checks, then the audit, before anything leaves the machine: its record is the PR gate's proof.
+    // The checks before anything leaves the machine; the audit, and the PR gate's proof, come from CI (ci.yml).
     ["pre-push"] {
         steps {
             ["check"] {
                 check = "just check"
-            }
-            ["audit"] {
-                depends = List("check")
-                check = "just audit"
             }
         }
     }
