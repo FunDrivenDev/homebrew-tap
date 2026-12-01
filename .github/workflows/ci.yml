@@ -1,10 +1,9 @@
 # The tap's CI (README.md, Checks). Every step is a `just` recipe, with the tools from
-# mise.toml. The tap builds `both` (.github/ci.toml, M-CAXJ:D28): every pull request runs
-# here, the cask updates the release jobs open with TAP_TOKEN and Renovate's included, as no
-# laptop checks them. `changes` sorts the changed files by kind (scripts/ci-changes.sh) and
-# only the checks they need run; a push to main, a manual run and the weekly run check
-# everything. `required-checks` gives the one verdict, and posts it on a pull request as the
-# `checks` commit status a laptop's pre-push posts.
+# mise.toml. Every pull request runs here, the cask updates the release jobs open with
+# TAP_TOKEN and Renovate's included. The tap is public, so it stays on GitHub-hosted runners,
+# never the Mac Studio's self-hosted one (fundrivenOS rules/ci/github-actions.md). `changes`
+# sorts the changed files by kind (scripts/ci-changes.sh) and only the checks they need run;
+# a push to main, a manual run and the weekly run check everything. `required-checks` gives the one verdict, the check factory's gate reads.
 name: CI
 
 on:
@@ -130,7 +129,6 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      statuses: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -140,21 +138,9 @@ jobs:
           version: 2026.10.3
           install_args: just
       # Skipped jobs are fine (the change did not need them); a failed or cancelled one is not.
-      - name: Pass only if every job succeeded or was skipped, and post the checks status
+      - name: Pass only if every job succeeded or was skipped
         run: |
-          state=success
           # shellcheck disable=SC2086 # one argument per job result
-          just ci-verdict $RESULTS || state=failure
-          # A fork's pull request gets a read-only token: no status to post there.
-          if [[ $EVENT == pull_request && $HEAD_REPO == "$REPO" ]]; then
-            gh api -X POST "repos/$REPO/statuses/$SHA" -f state="$state" -f context=checks \
-              -f description="just check and just audit: $state on GitHub Actions" --jq '.state + " " + .context'
-          fi
-          [[ $state == success ]]
+          just ci-verdict $RESULTS
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
-          EVENT: ${{ github.event_name }}
-          REPO: ${{ github.repository }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          GH_TOKEN: ${{ github.token }}
