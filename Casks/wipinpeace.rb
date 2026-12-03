@@ -1,8 +1,8 @@
 # The cask `just publish` writes into FunDrivenDev/homebrew-tap, with its version and
 # sha256 filled in.
 cask "wipinpeace" do
-  version "0.1.9"
-  sha256 "53fc167a32aeb0f112fc7685cfbb98c9ebe1f2ecfe789fa10f839230c5b4a8fd"
+  version "0.1.10"
+  sha256 "c497679f1e01dd6b44ce7426242add728ca07e25aa7b48020900104734e57a41"
 
   url "https://github.com/FunDrivenDev/homebrew-tap/releases/download/wipinpeace-#{version}/wipinpeace-#{version}-macos-arm64.zip"
   name "wipinpeace"
