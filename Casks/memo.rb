@@ -1,8 +1,8 @@
 # The cask the Publish workflow writes into FunDrivenDev/homebrew-tap, with its version and
 # sha256 filled in.
 cask "memo" do
-  version "0.3.3"
-  sha256 "f50c07ef3f66cb604e443d875d15fd16de68318d4d14a37d1753170ae110e112"
+  version "0.3.4"
+  sha256 "d9c93c9605a6e7fa2c991b073bb8565318a5dc7b6714d05b8ae9d21369b38ff3"
 
   url "https://github.com/FunDrivenDev/homebrew-tap/releases/download/memo-#{version}/memo-#{version}-macos-arm64.zip"
   name "memo"
