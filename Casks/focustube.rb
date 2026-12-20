@@ -1,8 +1,8 @@
 # The cask `just publish` writes into FunDrivenDev/homebrew-tap, with its version and
 # sha256 filled in.
 cask "focustube" do
-  version "0.1.1"
-  sha256 "4f5f031510116b9d1c4a39925dfcd255d6cfb737d1891c6469f1d6ccdedc0236"
+  version "0.1.2"
+  sha256 "721a29d1e6882d3979d1f72e338aef474309d751d15f27987b8f126da4ef3350"
 
   url "https://github.com/FunDrivenDev/homebrew-tap/releases/download/focustube-#{version}/focustube-#{version}-macos-arm64.zip"
   name "focustube"
