@@ -24,7 +24,7 @@ lint scope="all" family="":
     scripts/check-justfile.sh
     scripts/lint.sh {{ quote(scope) }} {{ quote(family) }}
 
-# Run the tests of the CI change classifier, when it is in scope.
+# Run the tests of the scripts in scope: the CI change classifier's and check-mise.sh's.
 test scope="all":
     scripts/test.sh {{ quote(scope) }}
 
