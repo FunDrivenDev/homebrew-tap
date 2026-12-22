@@ -2,19 +2,20 @@
 # shellcheck disable=SC2086 # one argument per file: the tap's paths hold no space
 # Usage: lint.sh <scope> [family]. Lints the files in scope, by family: shell (shellcheck),
 # actions (actionlint, which also shellchecks the run: blocks) and casks (brew style, then
-# brew audit, scripts/casks.sh). No family runs all three.
+# brew audit, scripts/casks.sh) and mise (scripts/check-mise.sh, fundrivenOS rules/ci/mise.md). No
+# family runs all four.
 set -euo pipefail
 
 scope=$1
 family=${2:-}
 case "$family" in
-    "" | shell | actions | casks) ;;
-    *) echo "unknown family $family: shell, actions or casks" >&2; exit 2 ;;
+    "" | shell | actions | casks | mise) ;;
+    *) echo "unknown family $family: shell, actions, casks or mise" >&2; exit 2 ;;
 esac
 want() { [[ -z "$family" || "$family" == "$1" ]]; }
 
 if want shell; then
-    files=$(scripts/files.sh "$scope" '^scripts/.*\.sh$')
+    files=$(scripts/files.sh "$scope" '^(scripts|tests)/.*\.sh$')
     [[ -z "$files" ]] || shellcheck $files
 fi
 
@@ -26,4 +27,10 @@ fi
 if want casks; then
     files=$(scripts/files.sh "$scope" '^(Casks|Formula)/[^/]+\.rb$')
     [[ -z "$files" ]] || scripts/casks.sh check $files
+fi
+
+# The mise setup installs the same tools on every machine.
+if want mise; then
+    files=$(scripts/files.sh "$scope" '^(\.?mise(\.runtime)?\.(toml|lock)|\.miserc\.toml|\.mise/locks/.*|Justfile|hk\.pkl|\.github/workflows/.*|scripts/.*\.sh)$')
+    [[ -z "$files" ]] || scripts/check-mise.sh
 fi

@@ -19,12 +19,12 @@ deps mode="install":
 fmt scope="all":
     scripts/fmt.sh {{ quote(scope) }}
 
-# Lint the files in scope; `family` narrows it to shell, actions or casks (casks need brew).
+# Lint the files in scope; `family` narrows it to shell, actions, casks (casks need brew) or mise.
 lint scope="all" family="":
     scripts/check-justfile.sh
     scripts/lint.sh {{ quote(scope) }} {{ quote(family) }}
 
-# Run the tests of the CI change classifier, when it is in scope.
+# Run the tests of the scripts in scope: the CI change classifier's and check-mise.sh's.
 test scope="all":
     scripts/test.sh {{ quote(scope) }}
 
