@@ -15,7 +15,7 @@ esac
 want() { [[ -z "$family" || "$family" == "$1" ]]; }
 
 if want shell; then
-    files=$(scripts/files.sh "$scope" '^scripts/.*\.sh$')
+    files=$(scripts/files.sh "$scope" '^(scripts|tests)/.*\.sh$')
     [[ -z "$files" ]] || shellcheck $files
 fi
 

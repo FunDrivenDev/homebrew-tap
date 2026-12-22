@@ -72,6 +72,7 @@ jobs:
           install_args: just shellcheck actionlint
       - run: just lint all shell
       - run: just lint all actions
+      - run: just lint all mise
       - run: just test
 
   casks:

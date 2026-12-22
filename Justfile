@@ -19,7 +19,7 @@ deps mode="install":
 fmt scope="all":
     scripts/fmt.sh {{ quote(scope) }}
 
-# Lint the files in scope; `family` narrows it to shell, actions or casks (casks need brew).
+# Lint the files in scope; `family` narrows it to shell, actions, casks (casks need brew) or mise.
 lint scope="all" family="":
     scripts/check-justfile.sh
     scripts/lint.sh {{ quote(scope) }} {{ quote(family) }}
