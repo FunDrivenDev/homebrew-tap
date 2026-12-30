@@ -42,7 +42,7 @@ expect "a cask and docs" "lint=false casks=true" Casks/memo.rb README.md
 expect "a workflow" "lint=true casks=true" .github/workflows/ci.yml
 expect "the composite action" "lint=true casks=true" .github/actions/publish-cask/action.yml
 expect "the toolchain" "lint=true casks=true" mise.toml
-expect "a CI script" "lint=true casks=true" scripts/ci-verdict.sh
+expect "a CI script" "lint=true casks=true" scripts/ci-changes.sh
 expect "another script" "lint=true casks=false" scripts/lint.sh
 expect "an unknown path" "lint=true casks=true" Formula/thing.rb
 
