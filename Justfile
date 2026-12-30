@@ -4,6 +4,9 @@
 
 set shell := ["mise", "exec", "--", "bash", "-euo", "pipefail", "-c"]
 
+# A change to one of these files makes the changed scope check every file (just-helpers files).
+export TOOLCHAIN := '^(mise\.toml|mise\.lock|Justfile|hk\.pkl|scripts/.*\.sh|\.github/workflows/.*)$'
+
 _default:
     @just --list --unsorted
 
@@ -21,10 +24,10 @@ fmt scope="all":
 
 # Lint the files in scope; `family` narrows it to shell, actions, casks (casks need brew) or mise.
 lint scope="all" family="":
-    scripts/check-justfile.sh
+    just-helpers check-justfile
     scripts/lint.sh {{ quote(scope) }} {{ quote(family) }}
 
-# Run the tests of the scripts in scope: the CI change classifier's and check-mise.sh's.
+# Run the tests of the scripts in scope: the CI change classifier's.
 test scope="all":
     scripts/test.sh {{ quote(scope) }}
 
@@ -49,4 +52,4 @@ ci-changes base="":
 
 # CI: the one verdict from the jobs' results; skipped passes, failed or cancelled fails.
 ci-verdict *results:
-    scripts/ci-verdict.sh {{ results }}
+    just-helpers ci-verdict {{ results }}
