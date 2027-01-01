@@ -56,9 +56,8 @@ runs:
           gh release upload "$tag" "$archive" --repo "$TAP" --clobber
         fi
         # Published, a rerun's included: a draft's archive is no download for brew.
-        if [[ $(gh release view "$tag" --repo "$TAP" --json isDraft --jq .isDraft) == true ]]; then
+        [[ $(gh release view "$tag" --repo "$TAP" --json isDraft --jq .isDraft) == false ]] ||
           gh release edit "$tag" --repo "$TAP" --draft=false
-        fi
 
         # git asks gh for the token, which gh reads from GH_TOKEN, and no other credential helper
         # runs: a Mac runner's (osxkeychain) hangs on a keychain nobody unlocks. Never in the URL:
