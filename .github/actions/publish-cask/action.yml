@@ -57,8 +57,14 @@ runs:
           gh release edit "$tag" --repo "$TAP" --draft=false
         fi
 
+        # git asks gh for the token, which gh reads from GH_TOKEN, and no other credential helper
+        # runs: a Mac runner's (osxkeychain) hangs on a keychain nobody unlocks. Never in the URL:
+        # git keeps the remote's URL in the clone's config and gives it to every hook.
+        export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2
+        export GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0=
+        export GIT_CONFIG_KEY_1=credential.helper GIT_CONFIG_VALUE_1='!gh auth git-credential'
         tap=$(mktemp -d)
-        git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/$TAP.git" "$tap"
+        git clone --quiet --depth 1 "https://github.com/$TAP.git" "$tap"
         mkdir -p "$tap/Casks"
         sed -e "s/^  version .*/  version \"$version\"/" -e "s/^  sha256 .*/  sha256 \"$sha256\"/" "$DEFINITION" > "$tap/Casks/$CASK.rb"
         cd "$tap"
