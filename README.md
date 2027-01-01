@@ -44,9 +44,6 @@ In a workflow that runs once the app's own release is published, with the archiv
     repositories: homebrew-tap
     permission-contents: write
     permission-pull-requests: write
-    permission-checks: read
-    permission-statuses: read
-    permission-actions: read
 - uses: FunDrivenDev/homebrew-tap/.github/actions/publish-cask@main
   with:
     cask: memo
