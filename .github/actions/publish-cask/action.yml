@@ -54,6 +54,9 @@ runs:
           gh release view "$tag" --repo "$TAP" >/dev/null 2>&1 \
             || gh release create "$tag" --repo "$TAP" --draft --title "$CASK $version" --notes "$CASK $version, published from $SOURCE."
           gh release upload "$tag" "$archive" --repo "$TAP" --clobber
+        fi
+        # Published, a rerun's included: a draft's archive is no download for brew.
+        if [[ $(gh release view "$tag" --repo "$TAP" --json isDraft --jq .isDraft) == true ]]; then
           gh release edit "$tag" --repo "$TAP" --draft=false
         fi
 
