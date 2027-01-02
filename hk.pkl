@@ -19,7 +19,8 @@ hooks {
             }
         }
     }
-    // Lint what the push changed; the tests, the full checks and the audit run on the PR (ci.yml).
+    // Lint what the push changed; the tests and the audit run on the PR, where the change needs them
+    // (ci.yml), and everything on main.
     // The dotfiles' dispatcher has scanned the commits pushed for secrets before this.
     ["pre-push"] {
         steps {
