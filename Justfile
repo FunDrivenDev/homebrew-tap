@@ -31,7 +31,7 @@ lint scope="all" family="":
 test scope="all":
     scripts/test.sh {{ quote(scope) }}
 
-# Lint, then test: what the hooks and CI gate on.
+# Lint, then test: what CI gates on.
 check scope="all": (lint scope) (test scope)
 
 # Audit security: `all` (the default) secrets or home paths anywhere in the history, then unsafe workflows and actions; `staged` gitleaks on the git index alone (pre-commit).

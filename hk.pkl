@@ -19,11 +19,12 @@ hooks {
             }
         }
     }
-    // The checks before anything leaves the machine; the audit, and the PR gate's proof, come from CI (ci.yml).
+    // Lint what the push changed; the tests, the full checks and the audit run on the PR (ci.yml).
+    // The dotfiles' dispatcher has scanned the commits pushed for secrets before this.
     ["pre-push"] {
         steps {
-            ["check"] {
-                check = "just check"
+            ["lint"] {
+                check = "just lint changed"
             }
         }
     }
