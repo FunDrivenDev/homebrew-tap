@@ -62,7 +62,7 @@ The action commits each cask as Fun Driven Stuff <stuff@fundriven.dev>, signed w
 
 ## Checks
 
-Every check is a `just` recipe, with the tools pinned in `mise.toml` (`just init` installs them; the git hooks of `hk.pkl` need no install, the dotfiles' git config runs them in every repository under `~/Code/fundrivendev/`). The pre-commit hook runs `just audit staged`, then `just fmt staged` and `just lint staged`; the pre-push hook `just check`. Homebrew itself is the one tool mise cannot pin: the casks are checked with the brew of the Mac, or of the runner image in CI.
+Every check is a `just` recipe, with the tools pinned in `mise.toml` (`just init` installs them; the git hooks of `hk.pkl` need no install, the dotfiles' git config runs them in every repository under `~/Code/fundrivendev/`). The pre-commit hook runs `just audit staged`, then `just fmt staged` and `just lint staged`; the pre-push hook `just lint changed`, after the secret scan of the commits pushed (the dotfiles' `hk-dispatch.sh`); the tests run on the pull request. Homebrew itself is the one tool mise cannot pin: the casks are checked with the brew of the Mac, or of the runner image in CI.
 
 | Recipe | Runs |
 | --- | --- |

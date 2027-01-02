@@ -4,8 +4,9 @@
 
 set shell := ["mise", "exec", "--", "bash", "-euo", "pipefail", "-c"]
 
-# A change to one of these files makes the changed scope check every file (just-helpers files).
-export TOOLCHAIN := '^(mise\.toml|mise\.lock|Justfile|hk\.pkl|scripts/.*\.sh|\.github/workflows/.*)$'
+# A change to one of these files makes the changed scope check every file (just-helpers files): the
+# tooling, and the two files Homebrew reads to load any cask.
+export TOOLCHAIN := '^(mise\.toml|mise\.lock|Justfile|hk\.pkl|scripts/.*\.sh|\.github/workflows/.*|cask_renames\.json|tap_migrations\.json)$'
 
 _default:
     @just --list --unsorted
@@ -31,7 +32,7 @@ lint scope="all" family="":
 test scope="all":
     scripts/test.sh {{ quote(scope) }}
 
-# Lint, then test: what the hooks and CI gate on.
+# Lint, then test: what CI gates on.
 check scope="all": (lint scope) (test scope)
 
 # Audit security: `all` (the default) secrets or home paths anywhere in the history, then unsafe workflows and actions; `staged` gitleaks on the git index alone (pre-commit).
