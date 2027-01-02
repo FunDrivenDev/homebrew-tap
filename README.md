@@ -1,6 +1,6 @@
 # fundrivendev/tap
 
-Homebrew casks for the Fun Driven Stuff apps. Each app's repository builds and releases it, then the [`publish-cask`](.github/actions/publish-cask/action.yml) action copies the archive to a release here and writes its cask into `Casks/` through a pull request, merged as soon as this repository's rules allow.
+Homebrew casks for the Fun Driven Stuff apps. Each app is released from a laptop with `factory change release`, as the `release.toml` of its repository declares it: it copies the archive to a release here and writes the cask into `Casks/` through a pull request it merges. An app released by a workflow can use the [`publish-cask`](.github/actions/publish-cask/action.yml) action instead (Publishing from an app repository, below).
 
 ```sh
 brew install fundrivendev/tap/memo
